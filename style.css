@@ -1,0 +1,158 @@
+/* RESET BÁSICO */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #121212;
+  color: #eee;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADER */
+header {
+  opacity: 0;
+  animation: fadeInDown 1s ease forwards;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: #ff6600;
+  text-shadow: 2px 2px 6px #ff3300;
+}
+
+/* NAV */
+nav {
+  background: #1f1f1f;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 0.5s;
+}
+
+nav a {
+  color: #ff6600;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #ff6600;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* SECTIONS */
+section {
+  max-width: 700px;
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 30px 0;
+  box-shadow: 0 0 15px #ff6600aa;
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+  animation-delay: 1.2s;
+}
+
+section h2 {
+  color: #ff6600;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ff6600;
+  padding-bottom: 8px;
+  font-size: 2rem;
+}
+
+section p {
+  font-size: 1.1rem;
+  color: #ddd;
+  line-height: 1.5;
+}
+
+/* FOOTER */
+footer {
+  margin-top: auto;
+  padding: 15px 0;
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  color: #888;
+  border-top: 1px solid #333;
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+  animation-delay: 1.7s;
+}
+
+/* ANIMACIONES */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  section {
+    padding: 15px;
+  }
+}
+
+
